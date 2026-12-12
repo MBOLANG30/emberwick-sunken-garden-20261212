@@ -1,0 +1,23 @@
+/* Emberwick page frame: a deep-night backdrop that lets the canvas glow. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% 38%, #12303a 0%, #081820 55%, #040c12 100%);
+  color: #dcebe4;
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+#stage { position: relative; line-height: 0; }
+#game-canvas {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 190, 110, 0.18);
+  cursor: pointer;
+  background: #0a1e28;
+}
+#fallback-note { display: none; line-height: 1.4; text-align: center; }
