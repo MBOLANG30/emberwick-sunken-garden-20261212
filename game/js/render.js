@@ -219,7 +219,7 @@ function drawWalls(ctx, game, geo) {
 }
 
 function drawRoute(ctx, game, geo) {
-  if (!game.route || game.route.length < 2) return;
+  if (!game.showRouteGuide || !game.route || game.route.length < 2) return;
   ctx.fillStyle = 'rgba(255,184,92,0.9)';
   game.route.forEach((cell, index) => {
     if (index === 0) return;
@@ -580,7 +580,7 @@ export function drawSidePanel(ctx, game) {
     ['#7dff9a', 'Exit gate — locked until seeds are held'],
     ['#c084fc', 'Gloom Wisp — touch costs 10 seconds'],
     ['#b06ab0', 'Thorn patch — slows your steps'],
-    ['#ffb85c', 'Dotted route — your click-to-walk path'],
+    ['#ffb85c', 'Dotted route — click-to-walk path (H hides it)'],
   ];
   text(ctx, 'LEGEND', x, y, { size: 14, color: GOLD, weight: '700' });
   y += 24;
@@ -626,7 +626,7 @@ export function drawTitleScreen(ctx, game) {
     'WASD / arrow keys — walk the mossy paths',
     'Click any cell — the keeper pathfinds there (dotted route)',
     'SPACE — lantern flare: lights the map, stuns wisps',
-    'SHIFT — dash   ·   P — pause   ·   M — mute',
+    'SHIFT — dash   ·   P — pause   ·   M — mute   ·   H — hide route guide',
     '5 gardens, each larger and darker. Beat par steps for 3 stars.',
   ];
   howTo.forEach((line, i) => text(ctx, line, cx, 392 + i * 30, { size: 17, color: DIM, align: 'center', weight: '400' }));

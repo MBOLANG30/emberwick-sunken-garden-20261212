@@ -43,6 +43,7 @@ const game = {
   totalStars: 0,
   totalSteps: 0,
   muted: false,
+  showRouteGuide: true, // H hides the dotted route for a memory-only run
   fireflies: [],
   particles: [],
   message: '',
@@ -446,6 +447,10 @@ function handleAction(action) {
     return;
   }
   if (action === 'flare') spendFlare();
+  if (action === 'routeGuide') {
+    game.showRouteGuide = !game.showRouteGuide;
+    say(game.showRouteGuide ? 'Route guide shown.' : 'Route guide hidden — trust your memory and the map.', 2);
+  }
   if (action === 'pause') {
     if (game.state === 'playing') game.state = 'paused';
     else if (game.state === 'paused') game.state = 'playing';

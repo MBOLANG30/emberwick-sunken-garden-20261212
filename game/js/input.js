@@ -16,6 +16,7 @@ const ACTION_KEYS = {
   KeyP: 'pause',
   Escape: 'pause',
   KeyM: 'mute',
+  KeyH: 'routeGuide',
   Enter: 'confirm',
   KeyR: 'retry',
 };
